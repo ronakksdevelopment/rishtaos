@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RishtaOS · Relationship Companion</title>
+<meta name="description" content="A private companion for couples.">
+<meta name="theme-color" content="#35101C">
+<script>try{if(JSON.parse(localStorage.getItem('rishtaos.v1')).profile.darkMode===true)document.documentElement.setAttribute('data-mode','dark')}catch(e){}</script>
+
+<link rel="stylesheet" href="./css/icons.css">
+
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/sync.css">
+<link rel="stylesheet" href="./css/quick.css">
+<link rel="stylesheet" href="./css/welcome.css">
+</head>
+<body>
+
+
+<!-- Splash -->
+<div class="splash" id="splash">
+  <div class="splash-logo"><svg viewBox="0 0 120 120" role="img" aria-label="RishtaOS logo"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F59A52"/><stop offset="1" stop-color="#D4482F"/></linearGradient></defs><circle class="sp-ring" cx="60" cy="60" r="57"/><path class="sp-heart" pathLength="1" d="M60 100C30 80 14 63 14 43a23 23 0 0 1 46-9 23 23 0 0 1 46 9c0 20-16 37-46 57z"/><circle class="sp-bead" cx="19" cy="31" r="7"/><circle class="sp-bead late" cx="99" cy="59" r="7"/></svg></div>
+  <h1>Rishta<span>OS</span></h1>
+  <p>Getting your dates ready</p>
+</div>
+
+<!-- Onboarding -->
+<div class="onboarding hide" id="onboarding">
+  <div class="ob-slides" id="obSlides">
+    <div class="ob-slide">
+      <div class="ob-stage"><i class="fa-solid fa-heart ob-float f1" aria-hidden="true"></i><i class="fa-solid fa-heart ob-float f2" aria-hidden="true"></i><i class="fa-solid fa-heart ob-float f3" aria-hidden="true"></i><div class="ob-illustration">
+        <img src="./assets/onboard-uptime.jpg" alt="Couple looking up inside a heart-shaped orbit" width="900" height="900">
+      </div><div class="qa-art art-sync ob-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="f beat" d="M24 40c-10-6.600-17-12.400-17-20.600a8.600 8.600 0 0 1 17-3.400 8.600 8.600 0 0 1 17 3.400c0 8.200-7 14-17 20.600z"/></svg></div>
+      </div>
+      <h2>Time together</h2>
+      <p>Set the day it began and watch your time together grow, second by second.</p>
+    </div>
+    <div class="ob-slide">
+      <div class="ob-stage"><i class="fa-solid fa-heart ob-float f1" aria-hidden="true"></i><i class="fa-solid fa-heart ob-float f2" aria-hidden="true"></i><i class="fa-solid fa-heart ob-float f3" aria-hidden="true"></i><div class="ob-illustration">
+        <img src="./assets/onboard-special-dates.jpg" alt="Couple marking a date on a calendar" width="900" height="900">
+      </div><div class="qa-art art-date ob-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="f" x="14" y="4" width="5" height="12" rx="2.5"/><rect class="f" x="29" y="4" width="5" height="12" rx="2.5"/><rect class="f" x="6" y="10" width="36" height="33" rx="10"/><path class="gap" d="M12 19h24"/><path class="cut beat" d="M24 38c-5-3.4-8-6-8-9.3a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.3-3 5.9-8 9.3z"/></svg></div>
+      </div>
+      <h2>Remember every date</h2>
+      <p>Save birthdays, anniversaries and plans, then see at a glance how many days are left.</p>
+    </div>
+    <div class="ob-slide">
+      <div class="ob-stage"><i class="fa-solid fa-heart ob-float f1" aria-hidden="true"></i><i class="fa-solid fa-heart ob-float f2" aria-hidden="true"></i><i class="fa-solid fa-heart ob-float f3" aria-hidden="true"></i><div class="ob-illustration">
+        <img src="./assets/onboard-support-mode.jpg" alt="Person bringing a warm drink and chocolate to their partner" width="900" height="900">
+      </div><div class="qa-art art-period ob-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="line orbit" cx="24" cy="24" r="21" stroke-dasharray="3 8"/><circle class="f moon" cx="24" cy="3" r="3.5"/><g class="drop"><path class="f" d="M24 9c6 8 11 13.500 11 20a11 11 0 0 1-22 0c0-6.500 5-12 11-20z"/><path class="gap" d="M19 29a6 6 0 0 0 5 6"/></g></svg></div>
+      </div>
+      <h2>Show up with care</h2>
+      <p>A private period tracker that helps you support your partner. Estimates only, not medical advice.</p>
+    </div>
+  </div>
+  <div class="ob-dots" id="obDots"></div>
+  <div class="ob-footer">
+    <button class="ob-skip" id="obSkip">Skip</button>
+    <button class="btn btn-primary" id="obNext">Continue</button>
+  </div>
+</div>
+
+<div id="app" class="hide">
+
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sl-icon"><img src="./assets/brand-logo.png" alt="RishtaOS logo"></div>
+      <span>Rishta<em>OS</em></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="nav-item" data-screen="period"><i class="fa-solid fa-calendar-days"></i><span>Period</span></button>
+      <button class="nav-item nav-home active" data-screen="home"><div class="nav-home-circle"><i class="fa-solid fa-house"></i></div><span>Home</span></button>
+      <button class="nav-item" data-screen="dates"><i class="fa-solid fa-calendar-check"></i><span>Dates</span></button>
+      <button class="nav-item" data-screen="profile"><i class="fa-solid fa-gear"></i><span>Profile</span></button>
+    </nav>
+    <div class="sidebar-foot">RishtaOS 4.0 · Private</div>
+  </aside>
+
+  <div class="main-col">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="greeting-wrap">
+        <div class="greeting" id="greetingText">Hey there</div>
+        <div class="subgreeting" id="subGreeting">Small things count.</div>
+      </div>
+      <button class="topbar-icon-btn" id="notifBtn" aria-label="Reminders"><i class="fa-solid fa-bell"></i><span class="dot hide" id="notifDot"></span></button>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <main class="screen" id="screen-home">
+      <section class="section" id="heroSection"></section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Do something</h2>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-action" id="qaAddDate"><div class="qa-art art-date"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="14" y="4" width="5" height="12" rx="2.5"/><rect class="f" x="29" y="4" width="5" height="12" rx="2.5"/><rect class="f" x="6" y="10" width="36" height="33" rx="10"/><path class="gap" d="M12 19h24"/><path class="cut beat" d="M24 38c-5-3.4-8-6-8-9.3a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.3-3 5.9-8 9.3z"/></svg></div><span class="qa-label">New date</span></button>
+          <button class="quick-action" id="qaAddNote"><div class="qa-art art-note"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M11 5h17l10 10v23a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z"/><path class="cut" d="M28 5v7a3 3 0 0 0 3 3h7z"/><path class="gap draw" d="M13 21h15"/><path class="gap draw late" d="M13 29h9"/><g class="pen"><path class="f edge" d="M26 36l11-13 7 6-11 13-8 2z"/></g></svg></div><span class="qa-label">New note</span></button>
+          <button class="quick-action" id="qaPeriod"><div class="qa-art art-period"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="line orbit" cx="24" cy="24" r="21" stroke-dasharray="3 8"/><circle class="f moon" cx="24" cy="3" r="3.5"/><g class="drop"><path class="f" d="M24 9c6 8 11 13.500 11 20a11 11 0 0 1-22 0c0-6.500 5-12 11-20z"/><path class="gap" d="M19 29a6 6 0 0 0 5 6"/></g></svg></div><span class="qa-label">Period</span></button>
+          <button class="quick-action" id="qaProfile"><div class="qa-art art-me"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M7 43c1-11 8-15 17-15s16 4 17 15z"/><circle class="f nod" cx="23" cy="16" r="10"/><path class="cut beat" d="M24 43c-5-3.4-8-6-8-9.3a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.3-3 5.9-8 9.3z"/><path class="f twinkle" d="M39 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div><span class="qa-label">Profile</span></button>
+          <button class="quick-action" id="qaGames"><div class="qa-art art-play"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="rock"><path class="f" d="M15 12h18c8 0 12 7 13 17s-2 12-6 12-6-4-8-8H16c-2 4-4 8-8 8s-7-2-6-12 5-17 13-17z"/><path class="gap" d="M14 18v10M9 23h10"/><circle class="cut tap" cx="32" cy="19" r="3.3"/><circle class="cut tap late" cx="37" cy="26" r="3.3"/></g></svg></div><span class="qa-label">Games</span></button>
+          <button class="quick-action" id="qaSync"><div class="qa-art art-sync"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="turn"><path class="line" d="M7 22a17 17 0 0 1 29-10"/><path class="f" d="M41 6v14H27z"/><path class="line" d="M41 26a17 17 0 0 1-29 10"/><path class="f" d="M7 42V28h14z"/></g><path class="f beat" d="M24 32c-5-3.4-8-6-8-9.3a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.3-3 5.9-8 9.3z"/></svg></div><span class="qa-label">Sync</span><b class="sync-badge" id="syncBadge" hidden></b></button>
+          <button class="quick-action" disabled aria-label="Coming soon"><div class="qa-art art-soon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="line q" d="M16 16a8 8 0 1 1 11.500 7.200c-2.200 1.100-3.500 2.700-3.500 5.800"/><circle class="f dot" cx="24" cy="39" r="4"/></svg></div><span class="qa-label">Soon</span></button>
+          <button class="quick-action" disabled aria-label="Coming soon"><div class="qa-art art-soon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="line q" d="M16 16a8 8 0 1 1 11.500 7.200c-2.200 1.100-3.500 2.700-3.500 5.800"/><circle class="f dot" cx="24" cy="39" r="4"/></svg></div><span class="qa-label">Soon</span></button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Next dates</h2>
+          <button class="section-link" id="seeAllDates">See all</button>
+        </div>
+        <div id="comingUpWrap"></div>
+      </section>
+
+      <section class="section" id="healthSection"></section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Notes</h2>
+          <button class="section-link" id="qaAddNote2">Add</button>
+        </div>
+        <div class="card" id="notesWrap"></div>
+      </section>
+    </main>
+
+    <!-- SPECIAL DATES SCREEN -->
+    <main class="screen hide" id="screen-dates">
+      <div class="section-head">
+        <h2 class="section-title">Your dates</h2>
+        <button class="btn btn-coral btn-sm" id="addDateBtn2"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+      <div id="allDatesWrap"></div>
+    </main>
+
+    <!-- PERIOD TRACKER SCREEN -->
+    <main class="screen hide" id="screen-period">
+      <div class="section-head">
+        <h2 class="section-title">Cycle tracker</h2>
+      </div>
+      <div class="disclaimer-box u-mb-md">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>These are estimates from the dates you enter, and they are <strong>not medical advice</strong>. Your entries stay on this device.</span>
+      </div>
+      <div id="ptStatusWrap"></div>
+
+      
+      <section class="section">
+        <div class="section-head"><h2 class="section-title">At a glance</h2></div>
+        <div class="card"><div class="stat-pair" id="ptMonthWrap"></div></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Logged periods</h2>
+          <button class="section-link" id="addCycleBtn">Add period</button>
+        </div>
+        <div class="card card-flush" id="cycleHistoryWrap"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Cycle settings</h2>
+          <button class="section-link" id="editCycleSettingsBtn">Edit</button>
+        </div>
+        <div class="card" id="ptSettingsWrap"></div>
+      </section>
+    </main>
+
+    <!-- PROFILE SCREEN -->
+    <main class="screen hide" id="screen-profile">
+      <div class="profile-head">
+        <div class="avatar-ring"><div class="profile-avatar" id="profileAvatar">R</div></div>
+        <h2 id="profileName">Your Name</h2>
+        <div class="couple-sub" id="profileCoupleSub">Add your partner’s name</div>
+        <div class="release-badge"><i class="fa-solid fa-shield-heart"></i> RishtaOS 4.0</div>
+        <div class="profile-stats">
+          <div><b id="statDays">0</b><span>Days together</span></div>
+          <div><b id="statDates">0</b><span>Saved dates</span></div>
+          <div><b id="statNotes">0</b><span>Notes</span></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><h2 class="section-title">About you two</h2></div>
+        <div class="card card-flush">
+          <button class="list-row" id="editProfileBtn">
+            <div class="lr-icon ico-teal"><i class="fa-solid fa-id-card"></i></div>
+            <div class="lr-text"><div class="lr-title">Edit profile</div><div class="lr-sub">Name, partner, birthday</div></div>
+            <i class="fa-solid fa-chevron-right lr-chev"></i>
+          </button>
+          <button class="list-row" id="editStartDateBtn">
+            <div class="lr-icon ico-coral"><i class="fa-solid fa-heart"></i></div>
+            <div class="lr-text"><div class="lr-title">Our first day</div><div class="lr-sub" id="startDateSub">Not set</div></div>
+            <i class="fa-solid fa-chevron-right lr-chev"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2 class="section-title">Preferences</h2></div>
+        <div class="card">
+          <div class="switch-row">
+            <div class="switch-row-text"><div class="st-title">Reminders</div><div class="st-sub" id="reminderStatus">Alerts for upcoming dates</div></div>
+            <label class="switch"><input type="checkbox" id="remindersToggle"><span class="switch-track"></span></label>
+          </div>
+          <div class="switch-row">
+            <div class="switch-row-text"><div class="st-title">Test notification</div><div class="st-sub">Check alerts on this device</div></div>
+            <button class="section-link" type="button" id="testAlertBtn">Send test</button>
+          </div>
+          <div class="switch-row">
+            <div class="switch-row-text"><div class="st-title">Dark mode</div><div class="st-sub">Easier on the eyes at night</div></div>
+            <label class="switch"><input type="checkbox" id="darkModeToggle"><span class="switch-track"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2 class="section-title">App</h2></div>
+        <div class="card card-flush">
+          <button class="list-row" id="exportDataBtn">
+            <div class="lr-icon ico-teal"><i class="fa-solid fa-file-export"></i></div>
+            <div class="lr-text"><div class="lr-title">Back up data</div><div class="lr-sub">Keep a copy of your data</div></div>
+            <i class="fa-solid fa-chevron-right lr-chev"></i>
+          </button>
+          <button class="list-row" id="importDataBtn">
+            <div class="lr-icon ico-saffron"><i class="fa-solid fa-file-import"></i></div>
+            <div class="lr-text"><div class="lr-title">Restore a backup</div><div class="lr-sub">Bring your data back</div></div>
+            <i class="fa-solid fa-chevron-right lr-chev"></i>
+          </button>
+          <button class="list-row" id="aboutBtn">
+            <div class="lr-icon ico-navy"><i class="fa-solid fa-circle-info"></i></div>
+            <div class="lr-text"><div class="lr-title">About this app</div><div class="lr-sub">Features, privacy and the maker</div></div>
+            <i class="fa-solid fa-chevron-right lr-chev"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2 class="section-title">Erase</h2></div>
+        <div class="card card-flush">
+          <button class="list-row" id="resetDataBtn">
+            <div class="lr-icon ico-coral"><i class="fa-solid fa-trash-can"></i></div>
+            <div class="lr-text"><div class="lr-title danger">Erase everything</div><div class="lr-sub">Erase everything stored on this device</div></div>
+            <i class="fa-solid fa-chevron-right lr-chev"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="section"><div class="card love-note">
+<i class="fa-solid fa-heart love-beat" aria-hidden="true"></i>
+<h2>Built with love</h2>
+<p>When a developer falls in love, he writes it in code. Rajdeep Singh built RishtaOS for his beloved Ankita Pal, and he is still making it better.</p>
+<div class="love-sign">Rajdeep <i class="fa-solid fa-heart" aria-label="loves"></i> Ankita</div>
+</div></section>
+<p class="footnote">RishtaOS 4.0 · Your data stays on your device.</p>
+</main>
+  </div>
+</div>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav hide" id="bottomNav">
+  <button class="nav-item" data-screen="period"><i class="fa-solid fa-calendar-days"></i><span>Period</span></button>
+  <button class="nav-item nav-home active" data-screen="home"><div class="nav-home-circle"><i class="fa-solid fa-house"></i></div><span>Home</span></button>
+  <button class="nav-item" data-screen="dates"><i class="fa-solid fa-calendar-check"></i><span>Dates</span></button>
+  <button class="nav-item" data-screen="profile"><i class="fa-solid fa-gear"></i><span>Profile</span></button>
+</nav>
+
+<button class="fab hide" id="fabAdd" aria-label="Quick add"><i class="fa-solid fa-love-plus"></i></button>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<div class="sheet-overlay" id="sheetGames">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Games</h3><button class="sheet-close" data-close="sheetGames" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+    <button class="game-row" type="button" id="playTtt"><i class="fa-solid fa-hashtag"></i><span><b>Tic-tac-toe</b><small>Two players, one phone, face to face</small></span></button>
+  </div>
+</div>
+
+<div class="ttt" id="ttt" role="dialog" aria-modal="true" aria-label="Tic-tac-toe">
+  <section class="ttt-side ttt-top" data-p="O"></section>
+  <div class="ttt-board" id="tttBoard"></div>
+  <section class="ttt-side ttt-bottom" data-p="X"></section>
+</div>
+
+<!-- ===== SYNC ===== -->
+<div class="sheet-overlay" id="sheetSync">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><button type="button" class="sheet-close" id="syncBack" aria-label="Back" hidden><i class="fa-solid fa-arrow-left"></i></button><h3 id="syncTitle">Sync</h3><button type="button" class="sheet-close" data-close="sheetSync" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+
+    <div data-step="menu">
+      <button class="game-row" type="button" id="openChat"><i class="fa-solid fa-comments"></i><span><b>Chat</b><small id="chatRowSub">Link two phones and talk</small></span></button>
+    </div>
+
+    <div data-step="setup" hidden>
+      <div class="field">
+        <label for="syncNick">Your nickname</label>
+        <input type="text" id="syncNick" maxlength="20" autocomplete="off" placeholder="What they will see">
+        <div class="field-error">Add a nickname first.</div>
+      </div>
+      <div class="sync-actions">
+        <button type="button" class="btn btn-primary" id="syncCreateBtn"><i class="fa-solid fa-qrcode"></i> Create</button>
+        <button type="button" class="btn btn-ghost" id="syncJoinStart"><i class="fa-solid fa-right-to-bracket"></i> Join</button>
+      </div>
+    </div>
+
+    <div data-step="create" hidden>
+      <div class="sync-qr" id="syncQr" role="img" aria-label="Pairing QR code"></div>
+      <p class="sync-code" id="syncCode">––––</p>
+      <div class="thread" id="syncThreadCreate" aria-hidden="true"><b></b><span></span><b></b></div>
+      <p class="sync-msg" id="syncCreateMsg" aria-live="polite"></p>
+      <div class="sync-ask" id="syncAsk" hidden>
+        <p id="syncAskText"></p>
+        <div class="sync-actions"><button type="button" class="btn btn-ghost" id="syncDecline">Decline</button><button type="button" class="btn btn-primary" id="syncAccept">Accept</button></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="syncRetry" hidden>New code</button>
+    </div>
+
+    <div data-step="join" hidden>
+      <div class="scan-box" id="syncScanBox" hidden><video id="syncVideo" playsinline muted></video></div>
+      <button type="button" class="btn btn-primary" id="syncScanBtn"><i class="fa-solid fa-camera"></i> <span id="syncScanLabel">Scan QR code</span></button>
+      <form id="syncJoinForm" novalidate>
+        <div class="field">
+          <label for="syncCodeInput">Or enter the 4 digits</label>
+          <input type="text" id="syncCodeInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+        </div>
+        <button type="submit" class="btn btn-ghost" id="syncJoinBtn">Join</button>
+      </form>
+      <p class="sync-msg" id="syncJoinMsg" aria-live="polite"></p>
+    </div>
+
+    <div data-step="done" hidden>
+      <div class="thread" id="syncThreadDone" aria-hidden="true"><b></b><span></span><b></b></div>
+      <p class="sync-msg" id="syncDoneMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Chat">
+  <header class="chat-head">
+    <button type="button" class="icon-btn" id="chatBack" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="chat-avatar" id="chatAvatar" aria-hidden="true">?</div>
+    <div class="chat-who"><h2 id="chatName">Chat</h2><div class="chat-state" id="chatState" role="status"><i></i><span id="chatStateText"></span></div></div>
+    <button type="button" class="chat-link-btn" id="chatToggle">Disconnect</button>
+    <button type="button" class="icon-btn" id="chatUnlink" aria-label="Unlink phone" title="Unlink phone"><i class="fa-solid fa-link-slash"></i></button>
+  </header>
+  <div class="chat-log" id="chatLog" role="log"></div>
+  <div class="chat-typing" id="chatTyping" aria-live="polite"></div>
+  <div class="chat-emoji" id="chatEmoji" hidden></div>
+  <form class="chat-bar" id="chatForm">
+    <button type="button" class="icon-btn" id="emojiBtn" aria-label="Emoji" aria-expanded="false"><i class="fa-regular fa-face-smile"></i></button>
+    <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Message" aria-label="Message"></textarea>
+    <button type="submit" class="icon-btn chat-send" id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+  <div class="chat-ended" id="chatEnded" hidden><button type="button" class="btn btn-primary" id="chatRemove">Remove chat</button></div>
+</div>
+
+<!-- ===== SHEETS ===== -->
+
+<div class="sheet-overlay" id="sheetStartDate">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Our first day</h3><button class="sheet-close" data-close="sheetStartDate"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="field">
+      <label for="startDateInput">Date</label>
+      <input type="date" id="startDateInput">
+    </div>
+    <div class="field">
+      <label for="startTimeInput">Time (optional)</label>
+      <input type="time" id="startTimeInput">
+      <div class="field-hint">Add the time if you remember it.</div>
+    </div>
+    <button class="btn btn-primary" id="saveStartDateBtn">Save date</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetAddDate">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="addDateHeading">New date</h3><button class="sheet-close" data-close="sheetAddDate"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="field">
+      <label for="sdTitle">Title</label>
+      <input type="text" id="sdTitle" placeholder="Dinner, birthday, anniversary">
+      <div class="field-error">Add a title.</div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="sdDate">Date</label>
+        <input type="date" id="sdDate">
+        <div class="field-error">Pick a date.</div>
+      </div>
+      <div class="field">
+        <label for="sdTime">Time (optional)</label>
+        <input type="time" id="sdTime">
+      </div>
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <div class="chip-select" id="sdCategoryChips">
+        <button class="chip-opt" data-cat="anniversary"><i class="fa-solid fa-heart"></i> Anniversary</button>
+        <button class="chip-opt" data-cat="birthday"><i class="fa-solid fa-cake-candles"></i> Birthday</button>
+        <button class="chip-opt" data-cat="date"><i class="fa-solid fa-utensils"></i> Date Plan</button>
+        <button class="chip-opt" data-cat="other"><i class="fa-solid fa-calendar"></i> Other</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="sdNote">Note (optional)</label>
+      <textarea id="sdNote" placeholder="Gift idea or favourite place"></textarea>
+    </div>
+    <div class="field">
+      <label>Remind me</label>
+      <div class="chip-select" id="sdReminderChips">
+        <button class="chip-opt" data-rem="none">No reminder</button>
+        <button class="chip-opt" data-rem="1day">1 day before</button>
+        <button class="chip-opt" data-rem="3day">3 days before</button>
+        <button class="chip-opt" data-rem="1week">1 week before</button>
+      </div>
+    </div>
+    <button class="btn btn-coral" id="saveDateBtn">Save date</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetAddNote">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Quick note</h3><button class="sheet-close" data-close="sheetAddNote"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="field">
+      <label for="noteText">What do you want to remember?</label>
+      <textarea id="noteText" placeholder="Try the new café together" rows="4"></textarea>
+      <div class="field-error">Type your note first.</div>
+    </div>
+    <button class="btn btn-saffron" id="saveNoteBtn">Save note</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetEditProfile">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Edit profile</h3><button class="sheet-close" data-close="sheetEditProfile"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="field">
+      <label for="profNameInput">Your name</label>
+      <input type="text" id="profNameInput" placeholder="Your name">
+      <div class="field-error">Add your name.</div>
+    </div>
+    <div class="field">
+      <label for="profPartnerInput">Partner's name</label>
+      <input type="text" id="profPartnerInput" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label for="profBirthdayInput">Partner’s birthday (optional)</label>
+      <input type="date" id="profBirthdayInput">
+      <div class="field-hint">It is added to your dates.</div>
+    </div>
+    <button class="btn btn-primary" id="saveProfileBtn">Save profile</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetAddCycle">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="cycleSheetHeading">Log period</h3><button class="sheet-close" data-close="sheetAddCycle"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="chip-select u-mb-md" id="cycleStatusChips" hidden>
+      <button class="chip-opt" data-status="confirmed"><i class="fa-solid fa-circle-check"></i> Confirmed</button>
+      <button class="chip-opt" data-status="predicted"><i class="fa-solid fa-wand-magic-sparkles"></i> Predicted</button>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="cycleDateInput">Start date</label>
+        <input type="date" id="cycleDateInput">
+        <div class="field-error">Pick a start date.</div>
+      </div>
+      <div class="field">
+        <label for="cycleEndDateInput">End date (optional)</label>
+        <input type="date" id="cycleEndDateInput">
+        <div class="field-error">End date can't be before the start date.</div>
+      </div>
+    </div>
+    <div class="field-hint u-mb-lg" id="cycleSheetHint">Logging a confirmed period helps RishtaOS predict the next window more accurately. Future cycles are generated automatically from your cycle settings.</div>
+    <button class="btn btn-teal btn-primary" id="saveCycleBtn">Save date</button>
+    <button class="btn btn-ghost btn-spaced" id="deleteCycleBtn">Delete this entry</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetCycleSettings">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Cycle settings</h3><button class="sheet-close" data-close="sheetCycleSettings"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="field-row">
+      <div class="field">
+        <label for="cycleLengthInput">Average cycle length (days)</label>
+        <input type="number" id="cycleLengthInput" min="15" max="60" inputmode="numeric">
+        <div class="field-error">Enter a value between 15 and 60.</div>
+      </div>
+      <div class="field">
+        <label for="periodLengthInput">Period duration (days)</label>
+        <input type="number" id="periodLengthInput" min="1" max="15" inputmode="numeric">
+        <div class="field-error">Enter a value between 1 and 15.</div>
+      </div>
+    </div>
+    <div class="field-hint u-mb-lg">Used to predict future cycles automatically once a period is confirmed. Changing this recalculates all upcoming predictions, your confirmed history stays untouched.</div>
+    <button class="btn btn-primary" id="saveCycleSettingsBtn">Save settings</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetImportData">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Restore a backup</h3><button class="sheet-close" data-close="sheetImportData"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="field-hint u-mb-md">Choose a RishtaOS backup (.json) file exported earlier. We'll check it's valid before anything is changed, and this will replace your current data on this device.</p>
+    <div class="import-io">
+      <label class="import-drop" id="importDropZone" for="importFileInput">
+        <div class="import-drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <div class="import-drop-text">
+          <strong>Tap to choose a file</strong>
+          <span>or drag and drop a .json backup here</span>
+        </div>
+      </label>
+      <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only">
+      <div id="importFileChipWrap"></div>
+      <div id="importSummaryWrap"></div>
+      <button class="btn btn-primary import-confirm-btn" id="importConfirmBtn" disabled>Review &amp; import</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheetAbout">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>About this app</h3><button class="sheet-close" data-close="sheetAbout"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="about-banner"><img src="./assets/banner-hero.jpg" alt="Couple reading a memory book over tea" width="1200" height="675"></div>
+    <p class="about-text">RishtaOS keeps the little things that matter in your relationship, for any partner who wants to show up better.</p>
+<ul class="about-list">
+<li><i class="fa-solid fa-heart-pulse"></i><span>Count your time and watch your anniversary get closer.</span></li>
+<li><i class="fa-solid fa-calendar-check"></i><span>Save special dates with reminders.</span></li>
+<li><i class="fa-solid fa-note-sticky"></i><span>Jot down wishes and favourites.</span></li>
+<li><i class="fa-solid fa-calendar-days"></i><span>Track periods with estimates, not medical advice.</span></li>
+<li><i class="fa-solid fa-comments"></i><span>Link two phones with Sync and chat.</span></li>
+</ul>
+<div class="disclaimer-box u-mb-sm"><span><strong>Private by design.</strong> Your entries are saved on this device. Back them up from Profile. Chat messages go to your linked phone and are not part of backups.</span></div>
+<p class="about-by">Made by Rajdeep Singh · Version 4.0</p>
+</div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="cb-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmMsg">This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+      <button class="btn btn-danger" id="confirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="./js/datepicker.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/motion.js"></script>
+<script src="./js/games.js"></script>
+<script src="./vendor/sync/mqtt.min.js"></script>
+<script src="./vendor/sync/qrcode.js"></script>
+<script src="./vendor/sync/jsqr.js"></script>
+<script src="./js/relay.js"></script>
+<script src="./js/sync.js"></script>
+<script src="./js/icons.js"></script>
+</body>
+</html>
