@@ -1,0 +1,67 @@
+/* Sync: pairing steps and chat room. Uses the app's theme tokens. */
+#sheetSync [hidden],.chat [hidden],.sync-badge[hidden]{display:none!important}
+/* the Chat row wears the Sync tile colours */
+#openChat>i{background:#6B1F3A;color:#F6B3A4}
+#emojiBtn{background:var(--apricot);color:#35101C}
+.sync-badge{position:absolute;top:6px;left:calc(50% + 18px);width:14px;height:14px;border-radius:99px;background:var(--apricot);border:2px solid var(--bg);pointer-events:none}
+.sync-badge.count{width:auto;min-width:22px;height:22px;padding:0 5px;background:var(--accent);color:var(--on-accent);font-size:.7rem;line-height:18px;text-align:center}
+#sheetSync .sheet-head{gap:12px}#sheetSync .sheet-head h3{flex:1}
+.sync-actions{display:flex;gap:10px}.sync-actions .btn{flex:1;min-width:0}
+.sync-msg{margin:10px 0;text-align:center;font-size:.9rem;color:var(--mute);min-height:1.4em}
+
+/* the thread: two people, joined, joining or apart */
+.thread{display:flex;align-items:center;justify-content:center;margin:6px auto 0;max-width:240px}
+.thread b{width:48px;height:48px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font:1.2rem var(--serif);background:var(--hero);color:var(--hero-ink)}
+.thread b:last-child{background:var(--sunk);color:var(--ink)}
+.thread span{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--apricot) 0 8px,transparent 8px 16px)}
+.thread[data-state=wait] span{animation:thread .7s linear infinite}@keyframes thread{to{background-position-x:16px}}
+.thread[data-state=on] span{background:linear-gradient(90deg,var(--apricot),var(--accent))}.thread[data-state=on] b:last-child{background:var(--accent);color:var(--on-accent)}
+.thread[data-state=off] span{background:linear-gradient(90deg,var(--line) 0 40%,transparent 40% 60%,var(--line) 60%)}
+
+.sync-qr{width:min(200px,56vw,26vh);aspect-ratio:1;margin:0 auto;padding:14px;box-sizing:content-box;background:#fff;color:#35101C;border-radius:24px;border:1px solid var(--line);display:grid;place-items:center;font-size:1.8rem}
+.sync-qr svg{width:100%;height:100%;display:block}
+.sync-code{margin:12px 0 4px;text-align:center;font:2.6rem var(--serif);letter-spacing:.3em;text-indent:.3em;font-variant-numeric:tabular-nums}
+.sync-ask{padding:14px;margin-bottom:10px;border-radius:24px;background:var(--sunk);text-align:center}
+.sync-ask p{font-weight:700;margin-bottom:10px;overflow-wrap:anywhere}
+
+.scan-box{position:relative;width:min(100%,260px);aspect-ratio:1;margin:0 auto 12px;border-radius:32px;overflow:hidden;background:#000}
+.scan-box video{width:100%;height:100%;object-fit:cover}
+.scan-box::after{content:"";position:absolute;inset:18%;border:3px solid var(--apricot);border-radius:20px}
+#syncCodeInput{text-align:center;font:1.8rem var(--serif);letter-spacing:.4em;text-indent:.4em}
+#syncJoinForm{margin-top:14px}#syncJoinForm .field{margin-bottom:10px}
+
+/* chat room */
+.chat{position:fixed;left:0;right:0;top:0;height:100%;z-index:80;display:flex;flex-direction:column;background:var(--bg);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.chat.open{visibility:visible;opacity:1}
+.chat>*{width:100%;max-width:680px;margin-inline:auto}
+.chat-head{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 12px;background:var(--hero);color:var(--hero-ink);border-radius:0 0 28px 28px}
+.chat-avatar{width:42px;height:42px;flex-shrink:0;border-radius:50% 50% 50% 14px;display:grid;place-items:center;font:1.2rem var(--serif);background:var(--apricot);color:#35101C}
+.chat-who{flex:1;min-width:0}.chat-who h2{font-size:1.15rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chat-state{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--hero-mute)}
+.chat-state i{width:9px;height:9px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:2px solid var(--hero-mute)}
+.chat-state span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chat-state[data-state=on] i{border-color:var(--apricot);background:var(--apricot)}
+.chat-state[data-state=wait] i{border-color:var(--apricot);animation:blink 1s ease-in-out infinite alternate}@keyframes blink{to{opacity:.3}}
+.chat-state[data-state=ended] i{border-color:#FF8469;background:#FF8469}
+.chat-link-btn{flex-shrink:0;min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid #fff0e440;font-weight:700;font-size:.8rem}
+.chat-link-btn.primary{background:var(--apricot);border-color:var(--apricot);color:#35101C}
+.chat-head .icon-btn{width:40px;height:40px;background:#fff0e41f}
+.chat-head button:focus-visible{outline-color:var(--apricot)}
+.chat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:14px 14px 4px}
+.chat-day,.chat-empty{align-self:center;font-size:.76rem;color:var(--mute);margin:6px 0}
+.chat-empty{margin:auto;font-size:1rem;text-align:center}
+.msg{align-self:flex-start;max-width:80%;flex-shrink:0;padding:9px 14px 6px;border-radius:22px 22px 22px 6px;background:var(--card);border:1px solid var(--line)}
+.msg.me{align-self:flex-end;border-radius:22px 22px 6px 22px;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.msg p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}.msg p.big{font-size:2.2rem;line-height:1.25}
+.msg small{display:flex;justify-content:flex-end;gap:5px;align-items:center;margin-top:2px;font-size:.66rem;opacity:.75}
+.chat-typing{height:1.5em;padding:0 20px;font-size:.76rem;color:var(--mute);visibility:hidden}.chat-typing.show{visibility:visible}
+.chat-emoji{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));max-height:180px;overflow-y:auto;flex-shrink:0;padding:6px 10px;border-top:1px solid var(--line)}
+.chat-emoji button{height:42px;padding:0;font-size:1.5rem;border-radius:12px}.chat-emoji button:active{background:var(--sunk)}
+.chat-bar{display:flex;align-items:flex-end;gap:8px;padding:6px 12px calc(10px + var(--safe))}
+.chat-bar textarea{flex:1;min-width:0;height:46px;resize:none;padding:11px 16px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;line-height:1.35}
+.chat-bar .icon-btn{width:46px;height:46px;font-size:1.3rem}
+.chat-bar .chat-send{background:var(--accent);color:var(--on-accent);font-size:1.05rem}
+.chat-ended{padding:10px 16px calc(14px + var(--safe))}
+.thread b{border:1px solid var(--line)}
+@media(max-width:380px){.chat-head{gap:6px;padding-inline:8px}.chat-avatar{display:none}.chat-link-btn{padding:0 10px}}
+.sync-qr:empty{display:none}
