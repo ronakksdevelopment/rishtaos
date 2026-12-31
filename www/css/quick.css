@@ -1,0 +1,48 @@
+/* "Do something" tiles: one shape, colour pair and motion each. --t is the tile, --c the drawing. */
+.qa-art{--t:#BF3B24;--c:#FFF0E4;position:relative;width:64px;height:64px;display:grid;place-items:center;background:var(--t);color:var(--c);box-shadow:0 0 0 1px var(--line),0 10px 16px -10px var(--t);transition:transform .2s}
+.qa-art::after{content:"";position:absolute;inset:4px;border:1.5px dashed currentColor;border-radius:inherit;opacity:.45;pointer-events:none}
+.quick-action:hover .qa-art{transform:translateY(-3px)}.quick-action:active .qa-art{transform:scale(.92)}
+.art-date{border-radius:50% 50% 50% 18%}
+.art-note{--t:#F59A52;--c:#35101C;border-radius:30% 52% 30% 30%}
+.art-period{--t:#F6B3A4;--c:#6B1F3A;border-radius:14% 50% 50% 50%}
+.art-me{--t:#35101C;--c:#F59A52;border-radius:50%}
+.art-play{--t:#FFD2B8;--c:#BF3B24;border-radius:36%}
+.art-sync{--t:#6B1F3A;--c:#F6B3A4;border-radius:50% 18%}
+
+.qa-art svg{width:40px;height:40px;overflow:visible}
+.qa-art .f{fill:currentColor}.qa-art .cut{fill:var(--t)}
+.qa-art .line,.qa-art .gap{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.qa-art .gap{stroke:var(--t)}.qa-art .edge{stroke:var(--t);stroke-width:2.5;stroke-linejoin:round}
+.qa-art :is(.beat,.nod,.drop,.twinkle,.pen,.rock,.tap){transform-box:fill-box;transform-origin:center}
+.qa-art :is(.orbit,.moon,.turn){transform-origin:24px 24px}
+
+.qa-art .beat{animation:qa-beat 2.4s ease-in-out infinite}
+.qa-art .draw{stroke-dasharray:16;animation:qa-draw 4s ease-in-out infinite}
+.qa-art .pen{animation:qa-write 4s ease-in-out infinite}
+.qa-art :is(.orbit,.moon){animation:qa-round 9s linear infinite}
+.qa-art .drop{transform-origin:50% 100%;animation:qa-drip 3s ease-in-out infinite}
+.qa-art .nod{transform-origin:50% 100%;animation:qa-nod 3.6s ease-in-out infinite}
+.qa-art .twinkle{animation:qa-twinkle 3s ease-in-out infinite}
+.qa-art .rock{animation:qa-rock 3.8s ease-in-out infinite}
+.qa-art .tap{animation:qa-tap 1.9s ease-in-out infinite}
+.qa-art .turn{animation:qa-turn 4.2s cubic-bezier(.6,0,.3,1) infinite}
+.qa-art .late{animation-delay:.35s}
+
+@keyframes qa-beat{0%,30%,100%{scale:1}8%{scale:1.22}16%{scale:1}22%{scale:1.14}}
+@keyframes qa-draw{0%,55%,100%{stroke-dashoffset:0}60%{stroke-dashoffset:16}}
+@keyframes qa-write{0%,55%,100%{translate:0 0}62%{translate:-9px -3px}70%{translate:-2px 0}78%{translate:-8px 3px}88%{translate:1px 1px}}
+@keyframes qa-round{to{rotate:360deg}}
+@keyframes qa-drip{0%,100%{scale:1;translate:0 0}45%{scale:.94 1.08;translate:0 -2px}70%{scale:1.08 .92;translate:0 1px}}
+@keyframes qa-nod{0%,60%,100%{rotate:0deg}70%{rotate:-12deg}82%{rotate:10deg}}
+@keyframes qa-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.35;rotate:90deg}}
+@keyframes qa-rock{0%,65%,100%{rotate:0deg}72%{rotate:-11deg}80%{rotate:9deg}88%{rotate:-4deg}}
+@keyframes qa-tap{0%,60%,100%{scale:1}75%{scale:.5}}
+@keyframes qa-turn{0%,45%{rotate:0deg}100%{rotate:360deg}}
+/* the two tiles still to come: plain dashed circles, switched off (label and pointer rules are in app.css) */
+.art-soon{--c:var(--mute);border-radius:50%;background:none;box-shadow:none;opacity:.6}
+.art-soon::after{inset:0;border:2px dashed var(--mute);opacity:1;animation:qa-round 9s linear infinite}
+.art-soon .q{stroke-width:5.500}
+.art-soon svg{animation:qa-jump 1.8s ease-in-out infinite}
+@keyframes qa-jump{0%,40%,100%{translate:0 0}60%{translate:0 -9px}78%{translate:0 0}88%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.art-soon::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.qa-art,.qa-art *{animation:none!important}}
