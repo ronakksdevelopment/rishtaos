@@ -1,0 +1,44 @@
+/* Icons drawn by js/icons.js: soft fill, round lines, one small motion each with long rests. */
+.fa-solid,.fa-regular{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;line-height:1;vertical-align:-.25em;flex-shrink:0;font-style:normal}
+i>svg{display:block;width:1.25em;height:1.25em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible;pointer-events:none}
+i>svg .s{fill:currentColor;fill-opacity:.24}
+i>svg .f{fill:currentColor;stroke:none}
+i>svg .cut{stroke:var(--card)}
+i>svg .a{transform-box:fill-box;transform-origin:center;animation:3.6s ease-in-out infinite}
+i>svg .late{animation-delay:.4s}
+i>svg .beat{animation-name:qa-beat;animation-duration:2.4s}
+i>svg .swing{transform-origin:50% 0;animation-name:qa-rock}
+i>svg .wig,i>svg .lid{animation-name:qa-rock}
+i>svg .lid{transform-origin:100% 100%}
+i>svg .left{animation-name:ic-left}i>svg .right{animation-name:ic-right}
+i>svg .up{animation-name:ic-up}i>svg .down{animation-name:ic-down}
+i>svg .bob{animation-name:ic-up}
+i>svg .drip{transform-origin:50% 100%;animation-name:qa-drip}
+i>svg .draw path{stroke-dasharray:30;animation:ic-draw 3.6s ease-in-out infinite}
+i>svg .pop{animation-name:ic-pop;animation-duration:4.5s}
+i>svg .turn{animation:qa-round 8s linear infinite}
+i>svg .hand{transform-origin:50% 100%;animation:qa-round 6s linear infinite}
+i>svg .blink{animation-name:ic-blink}
+i>svg .flicker{animation:ic-blink .9s ease-in-out infinite alternate}
+i>svg .twinkle{animation-name:qa-twinkle}
+i>svg .fly{animation-name:ic-fly}
+i>svg .scribble{animation:ic-scribble 2.4s ease-in-out infinite}
+i>svg .ink path{stroke-dasharray:16;animation:ic-ink 2.4s ease-in-out infinite}
+@keyframes ic-scribble{0%,100%{translate:-4px 0;rotate:0deg}60%{translate:4px 0;rotate:0deg}78%{translate:2px -3px;rotate:-14deg}}
+@keyframes ic-ink{0%{stroke-dashoffset:16}60%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.fa-spin>svg{animation:qa-round 1s linear infinite}
+/* message ticks play once, so a long chat stays calm */
+.msg i>svg *{animation-iteration-count:1!important}
+@keyframes ic-left{0%,65%,100%{translate:0 0}80%{translate:-2.500px 0}}
+@keyframes ic-right{0%,65%,100%{translate:0 0}80%{translate:2.500px 0}}
+@keyframes ic-up{0%,60%,100%{translate:0 0}78%{translate:0 -2px}}
+@keyframes ic-down{0%,60%,100%{translate:0 0}78%{translate:0 2px}}
+@keyframes ic-draw{0%,55%,100%{stroke-dashoffset:0}60%{stroke-dashoffset:30}}
+/* a 45 degree twist, so it shows on plus and cross shapes */
+@keyframes ic-pop{0%,65%,100%{rotate:0deg;scale:1}76%{rotate:45deg;scale:1.2}88%{rotate:-10deg;scale:.95}}
+i>svg .thick{stroke-width:8.5}i>svg .core{fill:var(--accent);stroke:none}
+#fabAdd i{font-size:1.5rem}#fabAdd.spin .core{opacity:0}
+#fabAdd::after{content:"";position:absolute;inset:5px;border:1.5px dashed currentColor;border-radius:inherit;opacity:.5;pointer-events:none}
+@keyframes ic-blink{0%,75%,100%{opacity:1}85%{opacity:.2}}
+@keyframes ic-fly{0%,65%,100%{translate:0 0}80%{translate:2.500px -2.500px}}
+@media(prefers-reduced-motion:reduce){i>svg,i>svg *{animation:none!important}}
