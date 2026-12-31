@@ -1,0 +1,36 @@
+/* Welcome: splash and the three intro pages, in the style of the home tiles. */
+.splash-logo{width:132px;height:132px;animation:none}
+.splash-logo svg{width:100%;height:100%;overflow:visible}
+.sp-ring{fill:none;stroke:#F59A52;stroke-width:1.5;stroke-dasharray:5 7;opacity:.5;transform-origin:60px 60px;animation:qa-round 14s linear infinite}
+.sp-heart{fill:none;stroke:url(#spG);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;animation:sp-draw .9s ease-out both}
+.sp-bead{fill:#FFF0E4;transform-box:fill-box;transform-origin:center;animation:sp-pop .4s .6s var(--spring) both,qa-beat 2.4s 1s ease-in-out infinite}
+.sp-bead.late{animation-delay:.8s,1.2s}
+@keyframes sp-draw{from{stroke-dashoffset:1}}@keyframes sp-pop{from{scale:0}}
+
+.ob-slide{justify-content:flex-start;padding:0 0 4px}
+.ob-stage{position:relative;flex:1;min-height:0;width:100%;max-width:560px;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 30px;margin-bottom:42px;background:#3B081C;border-radius:0 0 56px 56px}
+.ob-stage::after{content:"";position:absolute;inset:calc(12px + env(safe-area-inset-top,0px)) 12px 12px;border:1.5px dashed #F59A5266;border-radius:28px 28px 46px 46px;pointer-events:none}
+.ob-stage .ob-illustration{width:auto;height:100%;max-width:100%;max-height:440px;aspect-ratio:1;margin:0;border-radius:40px;background:none}
+.ob-stage .ob-illustration img{object-fit:contain;animation:ob-float 5s ease-in-out infinite}
+.ob-stage .ob-badge{position:absolute;z-index:1;left:calc(50% - 36px);bottom:-36px;width:72px;height:72px}
+.ob-badge svg{width:46px;height:46px}
+.ob-float{position:absolute;z-index:1;color:#F59A52;pointer-events:none}
+.ob-float.f1{left:24px;top:22%;font-size:1.1rem}
+.ob-float.f2{right:24px;top:14%;font-size:.8rem;color:#F6B3A4}
+.ob-float.f3{right:30px;bottom:18%;font-size:1rem;color:#D4482F}
+.ob-slide h2{margin:0 24px 8px;font-size:1.9rem}
+.ob-slide p{padding:0 24px;max-width:360px}
+.ob-dots{align-items:center;height:18px}
+.ob-dot.active{width:18px;height:16px;border-radius:0;clip-path:path('M9 16C3 12 0 9 0 5a4.500 4.500 0 0 1 9-1.500A4.500 4.500 0 0 1 18 5c0 4-3 7-9 11z')}
+.ob-footer .btn{box-shadow:0 10px 18px -10px var(--accent)}
+@keyframes ob-float{50%{translate:0 -8px}}
+
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  .ob-slide{padding:12px 28px}
+  .ob-stage{grid-row:1/span 2;width:min(52vh,240px);height:min(52vh,240px);padding:10px;margin:0 0 26px;border-radius:36px}
+  .ob-stage::after{inset:8px;border-radius:30px}
+  .ob-stage .ob-badge{width:52px;height:52px;left:calc(50% - 26px);bottom:-26px}
+  .ob-badge svg{width:34px;height:34px}
+  .ob-slide h2,.ob-slide p{margin-inline:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.splash-logo *,.ob-stage img{animation:none!important}}
